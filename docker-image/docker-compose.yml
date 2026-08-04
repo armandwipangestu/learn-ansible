@@ -1,0 +1,29 @@
+services:
+  
+  web1:
+    image: ghcr.io/armandwipangestu/learn-ansible-ubuntu:1.0.0
+    hostname: web1
+    container_name: web1
+    ports:
+      - "2221:22"
+
+  web2:
+    image: ghcr.io/armandwipangestu/learn-ansible-ubuntu:1.0.0
+    hostname: web2
+    container_name: web2
+    ports:
+      - "2222:22"
+
+  db1:
+    image: ghcr.io/armandwipangestu/learn-ansible-ubuntu:1.0.0
+    hostname: db1
+    container_name: db1
+    ports:
+      - "2223:22"
+
+  proxy1:
+    image: ghcr.io/armandwipangestu/learn-ansible-ubuntu:1.0.0
+    hostname: proxy1
+    container_name: proxy1
+    ports:
+      - "2224:22"
