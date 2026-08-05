@@ -1,0 +1,44 @@
+FROM rockylinux:9
+
+ENV LANG=en_US.UTF-8
+
+RUN dnf install -y epel-release && \
+    dnf install -y \
+        bind-utils \
+        ca-certificates \
+        curl-minimal \
+        dnf-plugins-core \
+        git \
+        glibc-langpack-en \
+        gnupg2 \
+        htop \
+        iproute \
+        iputils \
+        nano \
+        net-tools \
+        openssh-clients \
+        openssh-server \
+        procps-ng \
+        python3 \
+        sudo \
+        traceroute \
+        vim \
+        wget && \
+    dnf clean all
+
+RUN mkdir -p /run/sshd && \
+    ssh-keygen -A
+
+RUN useradd -m -s /bin/bash ansible && \
+    echo "ansible ALL=(ALL) NOPASSWD:ALL" >/etc/sudoers.d/ansible
+
+RUN mkdir -p /home/ansible/.ssh
+COPY ssh/learn_ansible.pub /home/ansible/.ssh/authorized_keys
+
+RUN chown -R ansible:ansible /home/ansible/.ssh && \
+    chmod 700 /home/ansible/.ssh && \
+    chmod 600 /home/ansible/.ssh/authorized_keys
+
+EXPOSE 22
+
+CMD ["/usr/sbin/sshd","-D"]

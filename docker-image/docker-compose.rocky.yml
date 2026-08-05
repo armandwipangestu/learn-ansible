@@ -1,0 +1,29 @@
+services:
+
+  rk-web1:
+    image: ghcr.io/armandwipangestu/learn-ansible-rocky:1.0.0
+    hostname: rk-web1
+    container_name: rk-web1
+    ports:
+      - "2231:22"
+
+  rk-web2:
+    image: ghcr.io/armandwipangestu/learn-ansible-rocky:1.0.0
+    hostname: rk-web2
+    container_name: rk-web2
+    ports:
+      - "2232:22"
+
+  rk-db1:
+    image: ghcr.io/armandwipangestu/learn-ansible-rocky:1.0.0
+    hostname: rk-db1
+    container_name: rk-db1
+    ports:
+      - "2233:22"
+
+  rk-proxy1:
+    image: ghcr.io/armandwipangestu/learn-ansible-rocky:1.0.0
+    hostname: rk-proxy1
+    container_name: rk-proxy1
+    ports:
+      - "2234:22"
